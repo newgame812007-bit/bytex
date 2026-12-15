@@ -10,6 +10,12 @@ change public APIs; a patch version only fixes.
 The 0.11.0 candidate below is awaiting review and owner acceptance; it has not
 been published.
 
+### Added
+
+- `WilliamsPercentR` (Williams %R, `WILLR` in the indicator factory, `ind.willr`
+  in strategy documents): where the close sits in the high-low range of the last
+  `period` bars, from 0 to -100.
+
 ## [0.11.0] - Unreleased
 
 ### Changed
