@@ -1,0 +1,6 @@
+[
+  {"name": "g-eb5-xa70",  "config": "examples/community/newgame812007-bit-rsi2-trend-pullback/backtest.json", "overrides": {"entryBelow": 5,  "exitAbove": 70}},
+  {"name": "g-eb15-xa70", "config": "examples/community/newgame812007-bit-rsi2-trend-pullback/backtest.json", "overrides": {"entryBelow": 15, "exitAbove": 70}},
+  {"name": "g-eb10-xa60", "config": "examples/community/newgame812007-bit-rsi2-trend-pullback/backtest.json", "overrides": {"entryBelow": 10, "exitAbove": 60}},
+  {"name": "g-eb10-xa80", "config": "examples/community/newgame812007-bit-rsi2-trend-pullback/backtest.json", "overrides": {"entryBelow": 10, "exitAbove": 80}}
+]
