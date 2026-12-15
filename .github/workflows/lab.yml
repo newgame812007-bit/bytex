@@ -40,7 +40,7 @@ jobs:
         run: |
           dotnet run --no-build -c Release --project src/Bytex.Cli -- catalog import-csv --path ./catalog --file btcusdt-1h.csv --kind bars \
             --instrument bx-market:v2/BINANCE/BTCUSDT --candle-series bx-candle:v2/BINANCE/BTCUSDT/hour/1/last/provider \
-            --timestamp-format unix_ms --no-header --columns timestamp,open,high,low,close,volume
+            --timestamp-format unix_ms --no-header --columns timestamp=0,open=1,high=2,low=3,close=4,volume=5
           dotnet run --no-build -c Release --project src/Bytex.Cli -- catalog info --path ./catalog
       - name: Validate documents
         run: |
