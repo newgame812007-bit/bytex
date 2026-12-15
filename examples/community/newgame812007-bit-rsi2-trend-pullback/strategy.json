@@ -2,10 +2,10 @@
   "schemaVersion": "2.0",
   "id": "rsi2-trend-pullback",
   "name": "RSI(2) pullback in an uptrend",
-  "description": "Long only. While the hourly close is above its 200-bar average, buys when the 2-period RSI shows a sharp short-term sell-off, and sells when that RSI has recovered, on a wide ATR stop, or after a time limit.",
+  "description": "Long only. While the 4-hour close is above its 200-bar average, buys when the 2-period RSI shows a sharp short-term sell-off, and sells when that RSI has recovered, on a wide ATR stop, or after a time limit.",
   "metadata": { "tags": ["mean-reversion", "trend-filter", "community"], "difficulty": "simple", "marketRegime": "trending" },
   "instruments": [ { "ref": "primary", "marketKey": "bx-market:v2/BINANCE/BTCUSDT" } ],
-  "candleSeriesDefinitions": [ { "ref": "main", "instrument": "primary", "step": 1, "aggregation": "hour", "priceType": "last", "source": "provider" } ],
+  "candleSeriesDefinitions": [ { "ref": "main", "instrument": "primary", "step": 4, "aggregation": "hour", "priceType": "last", "source": "provider" } ],
   "parameters": [
     { "name": "trendPeriod", "type": "int", "label": "Trend filter (SMA bars)", "value": "200", "min": "20", "max": "1000", "step": "1" },
     { "name": "rsiPeriod", "type": "int", "label": "RSI period", "value": "2", "min": "2", "max": "14", "step": "1" },

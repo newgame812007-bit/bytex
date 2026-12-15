@@ -4,7 +4,7 @@
     { "venue": "BINANCE", "accountType": "cash", "startingBalances": ["100000 USDT"] }
   ],
   "data": [
-    { "catalogPath": "./catalog", "dataKind": "bars", "candleSeries": "bx-candle:v2/BINANCE/BTCUSDT/hour/1/last/provider" }
+    { "catalogPath": "./catalog", "dataKind": "bars", "candleSeries": "bx-candle:v2/BINANCE/BTCUSDT/hour/4/last/provider" }
   ],
   "strategies": [
     {
