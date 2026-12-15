@@ -1,0 +1,65 @@
+name: Lab backtest
+
+on:
+  push:
+    branches: [lab]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Build CLI
+        run: dotnet build src/Bytex.Cli -c Release
+      - name: Instrument definition (Binance public market-data mirror)
+        run: |
+          dotnet run --no-build -c Release --project src/Bytex.Cli -- catalog fetch-instruments --path ./catalog --venue BINANCE --quote USDT --base-url https://data-api.binance.vision 2>&1 | tail -5
+          dotnet run --no-build -c Release --project src/Bytex.Cli -- catalog list --path ./catalog 2>&1 | grep -i "BTCUSDT" | head -3 || true
+      - name: Hourly BTCUSDT bars, Jan 2024 - Nov 2026 (data.binance.vision monthly files)
+        run: |
+          mkdir -p raw && cd raw
+          for y in 2024 2025 2026; do for m in 01 02 03 04 05 06 07 08 09 10 11 12; do
+            [ "$y$m" -gt 202611 ] && continue
+            f=BTCUSDT-1h-$y-$m.zip
+            curl -sfLO https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/$f || echo "missing $f"
+          done; done
+          ls *.zip | wc -l
+          sha256sum *.zip > ../checksums.txt
+          for z in *.zip; do unzip -oq $z; done
+          # columns: open_time,open,high,low,close,volume,...; open_time is ms before 2025 and us from 2025 on
+          cat BTCUSDT-1h-*.csv | awk -F, '{t=$1; if (t > 100000000000000) t=int(t/1000); print t","$2","$3","$4","$5","$6}' | sort -t, -k1,1n > ../btcusdt-1h.csv
+          cd .. && wc -l btcusdt-1h.csv && head -2 btcusdt-1h.csv && tail -1 btcusdt-1h.csv
+      - name: Import
+        run: |
+          dotnet run --no-build -c Release --project src/Bytex.Cli -- catalog import-csv --path ./catalog --file btcusdt-1h.csv --kind bars \
+            --instrument bx-market:v2/BINANCE/BTCUSDT --candle-series bx-candle:v2/BINANCE/BTCUSDT/hour/1/last/provider \
+            --timestamp-format unix_ms --no-header --columns timestamp,open,high,low,close,volume
+          dotnet run --no-build -c Release --project src/Bytex.Cli -- catalog info --path ./catalog
+      - name: Validate documents
+        run: |
+          for d in examples/community/*/strategy.json; do
+            echo "== $d"
+            dotnet run --no-build -c Release --project src/Bytex.Cli -- documents validate --document $d --catalog ./catalog
+          done
+      - name: Backtest
+        run: |
+          for c in examples/community/*/backtest.json; do
+            echo "== $c"
+            dotnet run --no-build -c Release --project src/Bytex.Cli -- backtest --config $c --output ./reports
+          done
+          find reports -name result.json | head
+          for r in $(find reports -name result.json); do echo "== $r"; head -c 3000 $r; echo; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lab-output
+          path: |
+            reports
+            checksums.txt
