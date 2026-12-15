@@ -211,6 +211,7 @@ internal static class IndicatorNodes
         ["ind.macd:histogram"] = (PortUnit.Unbounded, null, null),
         ["ind.stoch:k"] = (PortUnit.Percent, 0m, 100m),
         ["ind.stoch:d"] = (PortUnit.Percent, 0m, 100m),
+        ["ind.willr:value"] = (PortUnit.Percent, -100m, 0m),
         ["ind.bbands:upper"] = (PortUnit.Price, null, null),
         ["ind.bbands:middle"] = (PortUnit.Price, null, null),
         ["ind.bbands:lower"] = (PortUnit.Price, null, null),
