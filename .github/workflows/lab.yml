@@ -52,14 +52,29 @@ jobs:
         run: |
           for c in examples/community/*/backtest.json; do
             echo "== $c"
-            dotnet run --no-build -c Release --project src/Bytex.Cli -- backtest --config $c --output ./reports
+            dotnet run --no-build -c Release --project src/Bytex.Cli -- --log-level Warning backtest --config $c --output ./reports
           done
-          find reports -name result.json | head
-          for r in $(find reports -name result.json); do echo "== $r"; head -c 3000 $r; echo; done
+          for r in $(find reports -name result.json); do
+            echo "== SUMMARY $r"
+            jq 'del(.equityCurves, .orders, .fills, .positions, .accounts, .EquityCurves, .Orders, .Fills, .Positions, .Accounts)' $r | head -120
+            echo "== POSITIONS (first 5)"
+            jq -c '(.positions // .Positions)[:5][]' $r
+          done
+      - name: Parameter neighbourhood
+        run: |
+          base=examples/community/newgame812007-bit-rsi2-trend-pullback/backtest.json
+          for eb in 5 10 15; do for xa in 60 70 80; do
+            jq --argjson eb $eb --argjson xa $xa '.engine.runId = "grid-\($eb)-\($xa)" | .outputDirectory = "./grid" | .strategies[0].payload.parameterOverrides = {"entryBelow": $eb, "exitAbove": $xa}' $base > /tmp/g.json
+            dotnet run --no-build -c Release --project src/Bytex.Cli -- --log-level Error backtest --config /tmp/g.json --output ./grid > /dev/null 2>&1 || echo "run failed $eb $xa"
+          done; done
+          for r in $(find grid -name result.json | sort); do
+            echo "$r $(jq -c '[(.trades // .Trades), ((.currencies // .Currencies)[0])]' $r | head -c 600)"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: lab-output
           path: |
             reports
+            grid
             checksums.txt
