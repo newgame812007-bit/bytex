@@ -60,6 +60,7 @@ public sealed class WhatANodeOutputMeansTests
     [InlineData("ind.vwap", "value", PortUnit.Price)]
     [InlineData("ind.bbands", "upper", PortUnit.Price)]
     [InlineData("ind.rsi", "value", PortUnit.Percent)]
+    [InlineData("ind.willr", "value", PortUnit.Percent)]
     [InlineData("ind.adx", "value", PortUnit.Percent)]
     [InlineData("ind.macd", "histogram", PortUnit.Unbounded)]
     [InlineData("ind.obv", "value", PortUnit.Unbounded)]
@@ -75,6 +76,7 @@ public sealed class WhatANodeOutputMeansTests
     [Theory]
     [InlineData("ind.rsi", "value", 0, 100)]
     [InlineData("ind.stoch", "k", 0, 100)]
+    [InlineData("ind.willr", "value", -100, 0)]
     [InlineData("ind.aroon", "value", -100, 100)]
     [InlineData("ind.linreg", "rSquared", 0, 1)]
     public void A_bounded_output_carries_its_range(string type, string port, int min, int max)
