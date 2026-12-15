@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   backtest:
@@ -18,63 +18,63 @@ jobs:
           global-json-file: global.json
       - name: Build CLI
         run: dotnet build src/Bytex.Cli -c Release
-      - name: Instrument definition (Binance public market-data mirror)
+      - name: Data
         run: |
-          dotnet run --no-build -c Release --project src/Bytex.Cli -- catalog fetch-instruments --path ./catalog --venue BINANCE --quote USDT --base-url https://data-api.binance.vision 2>&1 | tail -5
-          dotnet run --no-build -c Release --project src/Bytex.Cli -- catalog list --path ./catalog 2>&1 | grep -i "BTCUSDT" | head -3 || true
-      - name: Hourly BTCUSDT bars, Jan 2024 - Nov 2026 (data.binance.vision monthly files)
+          set -e
+          BX="dotnet run --no-build -c Release --project src/Bytex.Cli --"
+          $BX catalog fetch-instruments --path ./catalog --venue BINANCE --quote USDT --base-url https://data-api.binance.vision > /dev/null
+          mkdir -p raw
+          for tf in 1h 4h; do
+            rm -f raw/*.csv
+            for y in 2023 2024 2025 2026; do for m in 01 02 03 04 05 06 07 08 09 10 11 12; do
+              [ "$y$m" -gt 202611 ] && continue
+              f=BTCUSDT-$tf-$y-$m.zip
+              curl -sfL -o raw/$f https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/$tf/$f || echo "missing $f"
+            done; done
+            (cd raw && sha256sum BTCUSDT-$tf-*.zip > ../checksums-$tf.txt && for z in BTCUSDT-$tf-*.zip; do unzip -oq $z; done)
+            cat raw/BTCUSDT-$tf-*.csv | awk -F, '{t=$1; if (t > 100000000000000) t=int(t/1000); print t","$2","$3","$4","$5","$6}' | sort -t, -k1,1n > btcusdt-$tf.csv
+            case $tf in 1h) agg=hour/1;; 4h) agg=hour/4;; esac
+            $BX catalog import-csv --path ./catalog --file btcusdt-$tf.csv --kind bars \
+              --instrument bx-market:v2/BINANCE/BTCUSDT --candle-series bx-candle:v2/BINANCE/BTCUSDT/$agg/last/provider \
+              --timestamp-format unix_ms --no-header --columns timestamp=0,open=1,high=2,low=3,close=4,volume=5
+          done
+          $BX catalog info --path ./catalog
+      - name: Run
         run: |
-          mkdir -p raw && cd raw
-          for y in 2024 2025 2026; do for m in 01 02 03 04 05 06 07 08 09 10 11 12; do
-            [ "$y$m" -gt 202611 ] && continue
-            f=BTCUSDT-1h-$y-$m.zip
-            curl -sfLO https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/$f || echo "missing $f"
-          done; done
-          ls *.zip | wc -l
-          sha256sum *.zip > ../checksums.txt
-          for z in *.zip; do unzip -oq $z; done
-          # columns: open_time,open,high,low,close,volume,...; open_time is ms before 2025 and us from 2025 on
-          cat BTCUSDT-1h-*.csv | awk -F, '{t=$1; if (t > 100000000000000) t=int(t/1000); print t","$2","$3","$4","$5","$6}' | sort -t, -k1,1n > ../btcusdt-1h.csv
-          cd .. && wc -l btcusdt-1h.csv && head -2 btcusdt-1h.csv && tail -1 btcusdt-1h.csv
-      - name: Import
-        run: |
-          dotnet run --no-build -c Release --project src/Bytex.Cli -- catalog import-csv --path ./catalog --file btcusdt-1h.csv --kind bars \
-            --instrument bx-market:v2/BINANCE/BTCUSDT --candle-series bx-candle:v2/BINANCE/BTCUSDT/hour/1/last/provider \
-            --timestamp-format unix_ms --no-header --columns timestamp=0,open=1,high=2,low=3,close=4,volume=5
-          dotnet run --no-build -c Release --project src/Bytex.Cli -- catalog info --path ./catalog
-      - name: Validate documents
-        run: |
+          BX="dotnet run --no-build -c Release --project src/Bytex.Cli --"
+          mkdir -p out
+          summarize() { jq -c '{runId, orders: .totalOrders, positions: .totalPositions, cur: (.currencies[0] | {endingBalance, totalPnl, totalCommissions}), trades: (.trades // null), faulted: .faultedStrategies}' "$1"; }
           for d in examples/community/*/strategy.json; do
-            echo "== $d"
-            dotnet run --no-build -c Release --project src/Bytex.Cli -- documents validate --document $d --catalog ./catalog
+            echo "== validate $d" >> out/summary.txt
+            $BX documents validate --document $d --catalog ./catalog >> out/summary.txt 2>&1
           done
-      - name: Backtest
-        run: |
           for c in examples/community/*/backtest.json; do
-            echo "== $c"
-            dotnet run --no-build -c Release --project src/Bytex.Cli -- --log-level Warning backtest --config $c --output ./reports
+            echo "== backtest $c" >> out/summary.txt
+            $BX --log-level Warning backtest --config $c --output ./reports >> out/summary.txt 2>&1 || echo "FAILED $c" >> out/summary.txt
           done
-          for r in $(find reports -name result.json); do
-            echo "== SUMMARY $r"
-            jq 'del(.equityCurves, .orders, .fills, .positions, .accounts, .EquityCurves, .Orders, .Fills, .Positions, .Accounts)' $r | head -120
-            echo "== POSITIONS (first 5)"
-            jq -c '(.positions // .Positions)[:5][]' $r
+          for r in $(find reports -name result.json | sort); do
+            echo "== $r" >> out/summary.txt
+            jq 'del(.equityCurves, .orders, .fills, .positions, .accounts)' $r > out/$(basename $(dirname $r)).summary.json
+            summarize $r >> out/summary.txt
+            cp $r out/$(basename $(dirname $r)).result.json
           done
-      - name: Parameter neighbourhood
-        run: |
-          base=examples/community/newgame812007-bit-rsi2-trend-pullback/backtest.json
-          for eb in 5 10 15; do for xa in 60 70 80; do
-            jq --argjson eb $eb --argjson xa $xa '.engine.runId = "grid-\($eb)-\($xa)" | .outputDirectory = "./grid" | .strategies[0].payload.parameterOverrides = {"entryBelow": $eb, "exitAbove": $xa}' $base > /tmp/g.json
-            dotnet run --no-build -c Release --project src/Bytex.Cli -- --log-level Error backtest --config /tmp/g.json --output ./grid > /dev/null 2>&1 || echo "run failed $eb $xa"
-          done; done
-          for r in $(find grid -name result.json | sort); do
-            echo "$r $(jq -c '[(.trades // .Trades), ((.currencies // .Currencies)[0])]' $r | head -c 600)"
-          done
-      - uses: actions/upload-artifact@v4
+          if [ -f lab/grid.json ]; then
+            echo "== grid" >> out/summary.txt
+            jq -c '.[]' lab/grid.json | while read -r g; do
+              base=$(echo "$g" | jq -r .config); name=$(echo "$g" | jq -r .name); ov=$(echo "$g" | jq -c .overrides)
+              jq --arg n "$name" --argjson ov "$ov" '.engine.runId=$n | .outputDirectory="./grid" | .strategies[0].payload.parameterOverrides=$ov' $base > /tmp/g.json
+              $BX --log-level Error backtest --config /tmp/g.json --output ./grid > /tmp/g.log 2>&1 || { echo "FAILED $name"; tail -5 /tmp/g.log; } >> out/summary.txt
+              r=$(find grid -path "*$name*" -name result.json | head -1)
+              [ -n "$r" ] && summarize $r >> out/summary.txt
+            done
+          fi
+          cat out/summary.txt
+      - name: Publish results to lab-results branch
         if: always()
-        with:
-          name: lab-output
-          path: |
-            reports
-            grid
-            checksums.txt
+        run: |
+          cp checksums-*.txt out/ 2>/dev/null || true
+          cd out
+          git init -q -b lab-results
+          git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          git add -A && git commit -qm "results for ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" lab-results
