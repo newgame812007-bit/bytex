@@ -1,0 +1,35 @@
+{
+  "engine": {
+    "runId": "ichimoku-tk-cloud",
+    "tradingRuntime": {
+      "moduleHostId": "BACKTESTER-001"
+    }
+  },
+  "venues": [
+    {
+      "venue": "BINANCE",
+      "accountType": "cash",
+      "startingBalances": [
+        "100000 USDT"
+      ]
+    }
+  ],
+  "data": [
+    {
+      "catalogPath": "./catalog",
+      "dataKind": "bars",
+      "candleSeries": "bx-candle:v2/BINANCE/BTCUSDT/hour/4/last/provider"
+    }
+  ],
+  "strategies": [
+    {
+      "providerId": "bytex.document",
+      "name": "Ichimoku TK cross above the cloud",
+      "payload": {
+        "documentPath": "./examples/community/newgame812007-bit-ichimoku-tk-cloud/strategy.json",
+        "strategyId": "ichimoku-tk-cloud-001"
+      }
+    }
+  ],
+  "outputDirectory": "./reports"
+}
