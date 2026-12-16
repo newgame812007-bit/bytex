@@ -1,0 +1,35 @@
+{
+  "engine": {
+    "runId": "bb-dip-1h",
+    "tradingRuntime": {
+      "moduleHostId": "BACKTESTER-001"
+    }
+  },
+  "venues": [
+    {
+      "venue": "BINANCE",
+      "accountType": "cash",
+      "startingBalances": [
+        "100000 USDT"
+      ]
+    }
+  ],
+  "data": [
+    {
+      "catalogPath": "./catalog",
+      "dataKind": "bars",
+      "candleSeries": "bx-candle:v2/BINANCE/BTCUSDT/hour/1/last/provider"
+    }
+  ],
+  "strategies": [
+    {
+      "providerId": "bytex.document",
+      "name": "Bollinger dip in an uptrend (1 hour)",
+      "payload": {
+        "documentPath": "./examples/community/newgame812007-bit-bb-dip-1h/strategy.json",
+        "strategyId": "bb-dip-1h-001"
+      }
+    }
+  ],
+  "outputDirectory": "./reports"
+}
