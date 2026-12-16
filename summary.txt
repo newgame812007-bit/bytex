@@ -1,0 +1,121 @@
+== validate examples/community/newgame812007-bit-adx-supertrend/strategy.json
+Supertrend with an ADX filter: valid (0 warnings)
+== validate examples/community/newgame812007-bit-bb-dip-1h/strategy.json
+Bollinger dip in an uptrend (1 hour): valid (0 warnings)
+== validate examples/community/newgame812007-bit-donchian-breakout-mfi/strategy.json
+Donchian breakout with trend and money-flow filters: valid (0 warnings)
+== validate examples/community/newgame812007-bit-ichimoku-tk-cloud/strategy.json
+Ichimoku TK cross above the cloud: valid (0 warnings)
+== validate examples/community/newgame812007-bit-keltner-roc-breakout/strategy.json
+Keltner breakout with momentum confirmation: valid (0 warnings)
+== validate examples/community/newgame812007-bit-rsi2-sma5-exit/strategy.json
+RSI(2) pullback, SMA(5) exit: valid (0 warnings)
+== validate examples/community/newgame812007-bit-rsi2-trend-pullback/strategy.json
+RSI(2) pullback in an uptrend: valid (0 warnings)
+== backtest examples/community/newgame812007-bit-adx-supertrend/backtest.json
+
+Backtest adx-supertrend (BACKTESTER-001)
+  Period:      2023-01-01T00:00:00.0000000Z -> 2026-11-30T20:00:00.0000000Z
+  Iterations:  8580 in 0.580s
+  Orders:      264   Positions: 114 (closed 114, open 0)
+  Win rate:    38.6 %   Winners: 44   Losers: 70   Avg duration: 5.12:02:06.3157894
+  [USDT] start 100,000.00  end 99,570.95  pnl -429.05 (-0.43%)  realized -429.05  unrealized 0.00  fees 1,572.76
+           max drawdown 5,430.72 (5.17%)  sharpe -0.04  sortino -0.06  profit factor 0.97  expectancy -3.76
+  [BTC] start 0.00  end 0.00  pnl 0.00 (0.00%)  realized 0.00  unrealized 0.00  fees 0.00
+           max drawdown 0.00 (0.00%)  sharpe 0.00  sortino 0.00  profit factor 0.00  expectancy 0.00
+
+== backtest examples/community/newgame812007-bit-bb-dip-1h/backtest.json
+
+Backtest bb-dip-1h (BACKTESTER-001)
+  Period:      2023-01-01T00:00:00.0000000Z -> 2026-11-30T23:00:00.0000000Z
+  Iterations:  34319 in 1.791s
+  Orders:      871   Positions: 333 (closed 333, open 0)
+  Win rate:    56.5 %   Winners: 188   Losers: 145   Avg duration: 07:40:10.8108108
+  [USDT] start 100,000.00  end 96,288.93  pnl -3,711.07 (-3.71%)  realized -3,711.07  unrealized 0.00  fees 4,482.27
+           max drawdown 3,910.75 (3.90%)  sharpe -0.99  sortino -1.27  profit factor 0.70  expectancy -11.14
+  [BTC] start 0.00  end 0.00  pnl 0.00 (0.00%)  realized 0.00  unrealized 0.00  fees 0.00
+           max drawdown 0.00 (0.00%)  sharpe 0.00  sortino 0.00  profit factor 0.00  expectancy 0.00
+
+== backtest examples/community/newgame812007-bit-donchian-breakout-mfi/backtest.json
+
+Backtest donchian-breakout-mfi (BACKTESTER-001)
+  Period:      2023-01-01T00:00:00.0000000Z -> 2026-11-30T20:00:00.0000000Z
+  Iterations:  8580 in 0.682s
+  Orders:      142   Positions: 59 (closed 59, open 0)
+  Win rate:    33.9 %   Winners: 20   Losers: 39   Avg duration: 6.09:49:49.8305084
+  [USDT] start 100,000.00  end 103,078.65  pnl 3,078.65 (3.08%)  realized 3,078.65  unrealized 0.00  fees 854.40
+           max drawdown 3,011.33 (2.86%)  sharpe 0.41  sortino 0.65  profit factor 1.43  expectancy 52.18
+  [BTC] start 0.00  end 0.00  pnl 0.00 (0.00%)  realized 0.00  unrealized 0.00  fees 0.00
+           max drawdown 0.00 (0.00%)  sharpe 0.00  sortino 0.00  profit factor 0.00  expectancy 0.00
+
+== backtest examples/community/newgame812007-bit-ichimoku-tk-cloud/backtest.json
+
+Backtest ichimoku-tk-cloud (BACKTESTER-001)
+  Period:      2023-01-01T00:00:00.0000000Z -> 2026-11-30T20:00:00.0000000Z
+  Iterations:  8580 in 0.567s
+  Orders:      215   Positions: 76 (closed 76, open 0)
+  Win rate:    30.3 %   Winners: 23   Losers: 53   Avg duration: 2.15:18:56.8421052
+  [USDT] start 100,000.00  end 99,377.33  pnl -622.67 (-0.62%)  realized -622.67  unrealized 0.00  fees 1,029.15
+           max drawdown 3,800.13 (3.68%)  sharpe -0.10  sortino -0.15  profit factor 0.92  expectancy -8.19
+  [BTC] start 0.00  end 0.00  pnl 0.00 (0.00%)  realized 0.00  unrealized 0.00  fees 0.00
+           max drawdown 0.00 (0.00%)  sharpe 0.00  sortino 0.00  profit factor 0.00  expectancy 0.00
+
+== backtest examples/community/newgame812007-bit-keltner-roc-breakout/backtest.json
+
+Backtest keltner-roc-breakout (BACKTESTER-001)
+  Period:      2023-01-01T00:00:00.0000000Z -> 2026-11-30T20:00:00.0000000Z
+  Iterations:  8580 in 0.551s
+  Orders:      273   Positions: 98 (closed 98, open 0)
+  Win rate:    35.7 %   Winners: 35   Losers: 63   Avg duration: 3.05:57:33.0612244
+  [USDT] start 100,000.00  end 100,966.57  pnl 966.57 (0.97%)  realized 966.57  unrealized 0.00  fees 1,380.64
+           max drawdown 3,617.38 (3.48%)  sharpe 0.14  sortino 0.21  profit factor 1.09  expectancy 9.86
+  [BTC] start 0.00  end 0.00  pnl 0.00 (0.00%)  realized 0.00  unrealized 0.00  fees 0.00
+           max drawdown 0.00 (0.00%)  sharpe 0.00  sortino 0.00  profit factor 0.00  expectancy 0.00
+
+== backtest examples/community/newgame812007-bit-rsi2-sma5-exit/backtest.json
+
+Backtest rsi2-sma5-exit (BACKTESTER-001)
+  Period:      2023-01-01T00:00:00.0000000Z -> 2026-11-30T20:00:00.0000000Z
+  Iterations:  8580 in 0.609s
+  Orders:      530   Positions: 185 (closed 185, open 0)
+  Win rate:    58.4 %   Winners: 108   Losers: 77   Avg duration: 17:28:12.9729729
+  [USDT] start 100,000.00  end 96,844.99  pnl -3,155.01 (-3.16%)  realized -3,155.01  unrealized 0.00  fees 2,483.26
+           max drawdown 3,350.57 (3.34%)  sharpe -0.73  sortino -0.86  profit factor 0.67  expectancy -17.05
+  [BTC] start 0.00  end 0.00  pnl 0.00 (0.00%)  realized 0.00  unrealized 0.00  fees 0.00
+           max drawdown 0.00 (0.00%)  sharpe 0.00  sortino 0.00  profit factor 0.00  expectancy 0.00
+
+== backtest examples/community/newgame812007-bit-rsi2-trend-pullback/backtest.json
+
+Backtest rsi2-trend-pullback (BACKTESTER-001)
+  Period:      2023-01-01T00:00:00.0000000Z -> 2026-11-30T20:00:00.0000000Z
+  Iterations:  8580 in 0.528s
+  Orders:      521   Positions: 183 (closed 183, open 0)
+  Win rate:    60.7 %   Winners: 111   Losers: 72   Avg duration: 20:17:02.9508196
+  [USDT] start 100,000.00  end 97,486.85  pnl -2,513.15 (-2.51%)  realized -2,513.15  unrealized 0.00  fees 2,454.47
+           max drawdown 2,990.49 (2.98%)  sharpe -0.56  sortino -0.66  profit factor 0.75  expectancy -13.73
+  [BTC] start 0.00  end 0.00  pnl 0.00 (0.00%)  realized 0.00  unrealized 0.00  fees 0.00
+           max drawdown 0.00 (0.00%)  sharpe 0.00  sortino 0.00  profit factor 0.00  expectancy 0.00
+
+== reports/adx-supertrend/result.json
+{"runId":"adx-supertrend","orders":264,"positions":114,"cur":{"endingBalance":99570.95128200,"totalPnl":-429.04871800,"totalCommissions":1572.76071800},"trades":{"totalPositions":114,"closedPositions":114,"openPositions":0,"winners":44,"losers":70,"breakeven":0,"winRate":0.3859649122807017543859649123,"averageWinner":366.61802356818181818181818182,"averageLoser":-236.57488221428571428571428571,"largestWinner":2045.14421800,"largestLoser":-751.64718400,"averageReturn":0.0062448771558928403361038862,"averageDurationSeconds":475326.3157894,"longPositions":114,"shortPositions":0},"faulted":[]}
+== reports/bb-dip-1h/result.json
+{"runId":"bb-dip-1h","orders":871,"positions":333,"cur":{"endingBalance":96288.92857900,"totalPnl":-3711.07142100,"totalCommissions":4482.26842100},"trades":{"totalPositions":333,"closedPositions":333,"openPositions":0,"winners":188,"losers":145,"breakeven":0,"winRate":0.5645645645645645645645645646,"averageWinner":46.873675989361702127659574468,"averageLoser":-86.36774142758620689655172414,"largestWinner":594.61119300,"largestLoser":-273.13424200,"averageReturn":-0.001504852041299880325081867,"averageDurationSeconds":27610.8108108,"longPositions":333,"shortPositions":0},"faulted":[]}
+== reports/donchian-breakout-mfi/result.json
+{"runId":"donchian-breakout-mfi","orders":142,"positions":59,"cur":{"endingBalance":103078.65242900,"totalPnl":3078.65242900,"totalCommissions":854.40457100},"trades":{"totalPositions":59,"closedPositions":59,"openPositions":0,"winners":20,"losers":39,"breakeven":0,"winRate":0.3389830508474576271186440678,"averageWinner":514.60029020,"averageLoser":-184.95777884615384615384615385,"largestWinner":2572.45771700,"largestLoser":-347.66153700,"averageReturn":0.0155355461536797688265246304,"averageDurationSeconds":553789.8305084,"longPositions":59,"shortPositions":0},"faulted":[]}
+== reports/ichimoku-tk-cloud/result.json
+{"runId":"ichimoku-tk-cloud","orders":215,"positions":76,"cur":{"endingBalance":99377.32549500,"totalPnl":-622.67450500,"totalCommissions":1029.14950500},"trades":{"totalPositions":76,"closedPositions":76,"openPositions":0,"winners":23,"losers":53,"breakeven":0,"winRate":0.3026315789473684210526315789,"averageWinner":297.30621469565217391304347826,"averageLoser":-140.76825364150943396226415094,"largestWinner":1541.98520000,"largestLoser":-629.41753600,"averageReturn":0.000448976266979351418583418,"averageDurationSeconds":227936.8421052,"longPositions":76,"shortPositions":0},"faulted":[]}
+== reports/keltner-roc-breakout/result.json
+{"runId":"keltner-roc-breakout","orders":273,"positions":98,"cur":{"endingBalance":100966.56765100,"totalPnl":966.56765100,"totalCommissions":1380.63934900},"trades":{"totalPositions":98,"closedPositions":98,"openPositions":0,"winners":35,"losers":63,"breakeven":0,"winRate":0.3571428571428571428571428571,"averageWinner":321.34629565714285714285714286,"averageLoser":-163.18337614285714285714285714,"largestWinner":1366.94383500,"largestLoser":-574.04850000,"averageReturn":0.0080548626137875337865131306,"averageDurationSeconds":280653.0612244,"longPositions":98,"shortPositions":0},"faulted":[]}
+== reports/rsi2-sma5-exit/result.json
+{"runId":"rsi2-sma5-exit","orders":530,"positions":185,"cur":{"endingBalance":96844.99255900,"totalPnl":-3155.00744100,"totalCommissions":2483.26244100},"trades":{"totalPositions":185,"closedPositions":185,"openPositions":0,"winners":108,"losers":77,"breakeven":0,"winRate":0.5837837837837837837837837838,"averageWinner":60.385690564814814814814814815,"averageLoser":-125.67093535064935064935064935,"largestWinner":513.73925600,"largestLoser":-531.46366000,"averageReturn":-0.0022324558504936038883440631,"averageDurationSeconds":62892.9729729,"longPositions":185,"shortPositions":0},"faulted":[]}
+== reports/rsi2-trend-pullback/result.json
+{"runId":"rsi2-trend-pullback","orders":521,"positions":183,"cur":{"endingBalance":97486.84729600,"totalPnl":-2513.15270400,"totalCommissions":2454.46670400},"trades":{"totalPositions":183,"closedPositions":183,"openPositions":0,"winners":111,"losers":72,"breakeven":0,"winRate":0.606557377049180327868852459,"averageWinner":66.882146189189189189189189189,"averageLoser":-138.01487404166666666666666667,"largestWinner":513.73925600,"largestLoser":-531.46366000,"averageReturn":-0.0015793843836237131449498656,"averageDurationSeconds":73022.9508196,"longPositions":183,"shortPositions":0},"faulted":[]}
+== grid
+{"runId":"kc-kPeriod14","orders":246,"positions":88,"cur":{"endingBalance":102208.22254500,"totalPnl":2208.22254500,"totalCommissions":1203.40045500},"trades":{"totalPositions":88,"closedPositions":88,"openPositions":0,"winners":33,"losers":55,"breakeven":0,"winRate":0.375,"averageWinner":326.69692918181818181818181818,"averageLoser":-155.86865669090909090909090909,"largestWinner":1419.64008600,"largestLoser":-574.04850000,"averageReturn":0.0104773034673376864203091737,"averageDurationSeconds":235636.3636363,"longPositions":88,"shortPositions":0},"faulted":[]}
+{"runId":"kc-kPeriod30","orders":266,"positions":97,"cur":{"endingBalance":100948.57965700,"totalPnl":948.57965700,"totalCommissions":1385.25734300},"trades":{"totalPositions":97,"closedPositions":97,"openPositions":0,"winners":31,"losers":66,"breakeven":0,"winRate":0.3195876288659793814432989691,"averageWinner":402.70268254838709677419354839,"averageLoser":-174.77581063636363636363636364,"largestWinner":2138.27299600,"largestLoser":-619.34054700,"averageReturn":0.0099398705443744878300469309,"averageDurationSeconds":353171.1340206,"longPositions":97,"shortPositions":0},"faulted":[]}
+{"runId":"kc-kMult1.5","orders":399,"positions":141,"cur":{"endingBalance":100960.86435900,"totalPnl":960.86435900,"totalCommissions":1948.64064100},"trades":{"totalPositions":141,"closedPositions":141,"openPositions":0,"winners":51,"losers":90,"breakeven":0,"winRate":0.361702127659574468085106383,"averageWinner":285.4337899019607843137254902,"averageLoser":-151.06954362222222222222222222,"largestWinner":1366.94383500,"largestLoser":-619.34054700,"averageReturn":0.0054884331688637829151040378,"averageDurationSeconds":255931.9148936,"longPositions":141,"shortPositions":0},"faulted":[]}
+{"runId":"kc-kMult2.5","orders":172,"positions":63,"cur":{"endingBalance":102953.44996200,"totalPnl":2953.44996200,"totalCommissions":863.92403800},"trades":{"totalPositions":63,"closedPositions":63,"openPositions":0,"winners":24,"losers":39,"breakeven":0,"winRate":0.380952380952380952380952381,"averageWinner":397.632076125,"averageLoser":-168.96717602564102564102564103,"largestWinner":1333.70062500,"largestLoser":-574.04850000,"averageReturn":0.0158325969761946848136280931,"averageDurationSeconds":301942.8571428,"longPositions":63,"shortPositions":0},"faulted":[]}
+{"runId":"kc-rocPeriod10","orders":273,"positions":98,"cur":{"endingBalance":100966.56765100,"totalPnl":966.56765100,"totalCommissions":1380.63934900},"trades":{"totalPositions":98,"closedPositions":98,"openPositions":0,"winners":35,"losers":63,"breakeven":0,"winRate":0.3571428571428571428571428571,"averageWinner":321.34629565714285714285714286,"averageLoser":-163.18337614285714285714285714,"largestWinner":1366.94383500,"largestLoser":-574.04850000,"averageReturn":0.0080548626137875337865131306,"averageDurationSeconds":280653.0612244,"longPositions":98,"shortPositions":0},"faulted":[]}
+{"runId":"kc-rocPeriod40","orders":260,"positions":93,"cur":{"endingBalance":101415.50728600,"totalPnl":1415.50728600,"totalCommissions":1305.60671400},"trades":{"totalPositions":93,"closedPositions":93,"openPositions":0,"winners":33,"losers":60,"breakeven":0,"winRate":0.3548387096774193548387096774,"averageWinner":319.57693848484848484848484848,"averageLoser":-152.17552806666666666666666667,"largestWinner":1366.94383500,"largestLoser":-453.89306600,"averageReturn":0.0079009532826616513121257909,"averageDurationSeconds":283200,"longPositions":93,"shortPositions":0},"faulted":[]}
+{"runId":"kc-stopAtr1.5","orders":259,"positions":102,"cur":{"endingBalance":102223.14674400,"totalPnl":2223.14674400,"totalCommissions":1443.02325600},"trades":{"totalPositions":102,"closedPositions":102,"openPositions":0,"winners":33,"losers":69,"breakeven":0,"winRate":0.3235294117647058823529411765,"averageWinner":334.08049518181818181818181818,"averageLoser":-127.55811010144927536231884058,"largestWinner":1366.94383500,"largestLoser":-351.91086000,"averageReturn":0.0092223264359639820507757564,"averageDurationSeconds":252847.0588235,"longPositions":102,"shortPositions":0},"faulted":[]}
+{"runId":"kc-stopAtr3.5","orders":285,"positions":97,"cur":{"endingBalance":100636.62128700,"totalPnl":636.62128700,"totalCommissions":1363.98771300},"trades":{"totalPositions":97,"closedPositions":97,"openPositions":0,"winners":35,"losers":62,"breakeven":0,"winRate":0.3608247422680412371134020619,"averageWinner":321.34629565714285714285714286,"averageLoser":-171.13708162903225806451612903,"largestWinner":1366.94383500,"largestLoser":-796.18514100,"averageReturn":0.0079120281518945550148558341,"averageDurationSeconds":287406.185567,"longPositions":97,"shortPositions":0},"faulted":[]}

@@ -1,0 +1,84 @@
+{
+  "runId": "keltner-roc-breakout",
+  "moduleHostId": "BACKTESTER-001",
+  "runStarted": 1797465255001541000,
+  "runFinished": 1797465255552895700,
+  "backtestStart": 1672531200000000000,
+  "backtestEnd": 1796068800000000000,
+  "elapsedSeconds": 0.5513673,
+  "iterations": 8580,
+  "totalEvents": 1145,
+  "totalOrders": 273,
+  "totalPositions": 98,
+  "faultedStrategies": [],
+  "currencies": [
+    {
+      "currency": "USDT",
+      "startingBalance": 100000,
+      "endingBalance": 100966.56765100,
+      "realizedPnl": 966.56765100,
+      "unrealizedPnl": 0,
+      "totalPnl": 966.56765100,
+      "totalCommissions": 1380.63934900,
+      "returnPercent": 0.96656765100,
+      "maxDrawdown": 3617.38417800,
+      "maxDrawdownPercent": 3.4777970020769514344347988900,
+      "sharpeRatio": 0.1369471407637268,
+      "sortinoRatio": 0.21104658997286865,
+      "profitFactor": 1.0940190356965980153080479852,
+      "expectancy": 9.862935214285714285714285714,
+      "custom": {}
+    },
+    {
+      "currency": "BTC",
+      "startingBalance": 0,
+      "endingBalance": 0.00000,
+      "realizedPnl": 0,
+      "unrealizedPnl": 0,
+      "totalPnl": 0,
+      "totalCommissions": 0,
+      "returnPercent": 0,
+      "maxDrawdown": 0,
+      "maxDrawdownPercent": 0,
+      "sharpeRatio": 0,
+      "sortinoRatio": 0,
+      "profitFactor": 0,
+      "expectancy": 0,
+      "custom": {}
+    }
+  ],
+  "trades": {
+    "totalPositions": 98,
+    "closedPositions": 98,
+    "openPositions": 0,
+    "winners": 35,
+    "losers": 63,
+    "breakeven": 0,
+    "winRate": 0.3571428571428571428571428571,
+    "averageWinner": 321.34629565714285714285714286,
+    "averageLoser": -163.18337614285714285714285714,
+    "largestWinner": 1366.94383500,
+    "largestLoser": -574.04850000,
+    "averageReturn": 0.0080548626137875337865131306,
+    "averageDurationSeconds": 280653.0612244,
+    "longPositions": 98,
+    "shortPositions": 0
+  },
+  "funding": [],
+  "liquidations": [],
+  "moduleCharges": [],
+  "simulation": [
+    "bookDepth",
+    "partialFills"
+  ],
+  "applied": [],
+  "marginSources": [
+    "notMargined"
+  ],
+  "leverages": [],
+  "participation": {
+    "barVolumeShare": 0.10,
+    "boundedFills": 0,
+    "boundedQuantity": 0
+  }
+}
